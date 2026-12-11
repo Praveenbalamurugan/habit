@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitFlow – Personal Habit Tracker</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell d-flex min-vh-100">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar d-none d-lg-flex flex-column flex-shrink-0 p-3 border-end">
+      <a href="#dashboard" class="brand-link d-flex align-items-center gap-2 text-decoration-none mb-4 px-2 py-1" data-view="dashboard">
+        <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-3">
+          <i class="bi bi-check2-circle fs-4 text-white"></i>
+        </span>
+        <div>
+          <span class="fs-5 fw-bold d-block lh-1 brand-title">HabitFlow</span>
+          <small class="text-body-secondary brand-subtitle">Personal Tracker</small>
+        </div>
+      </a>
+
+      <div class="px-2 mb-2">
+        <small class="text-uppercase fw-semibold text-body-secondary ls-wide" style="font-size: 0.7rem;">Navigation</small>
+      </div>
+
+      <ul class="nav nav-pills flex-column gap-1 mb-auto sidebar-nav">
+        <li class="nav-item">
+          <a href="#dashboard" class="nav-link active d-flex align-items-center gap-3" data-view="dashboard">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#habits" class="nav-link d-flex align-items-center gap-3" data-view="habits">
+            <i class="bi bi-list-check"></i>
+            <span>My Habits</span>
+            <span class="badge rounded-pill ms-auto nav-habit-count" id="sidebarHabitCount">0</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#analytics" class="nav-link d-flex align-items-center gap-3" data-view="analytics">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Analytics</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#streaks" class="nav-link d-flex align-items-center gap-3" data-view="streaks">
+            <i class="bi bi-fire"></i>
+            <span>Streaks &amp; Badges</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#calendar" class="nav-link d-flex align-items-center gap-3" data-view="calendar">
+            <i class="bi bi-calendar3"></i>
+            <span>Calendar</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Mini Summary Card -->
+      <div class="sidebar-goal-card rounded-4 p-3 mt-4 border">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="small fw-semibold"><i class="bi bi-trophy-fill text-warning me-1"></i>Weekly Goal</span>
+          <span class="small fw-bold text-primary" id="sidebarGoalPercent">0%</span>
+        </div>
+        <div class="progress mb-2" style="height: 7px;">
+          <div class="progress-bar rounded-pill" id="sidebarGoalBar" role="progressbar" style="width: 0%;"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-body-secondary" id="sidebarGoalText">0 / 0 done</small>
+          <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#weeklyGoalModal">
+            Edit
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-3 border-top d-grid">
+        <button type="button" class="btn btn-primary rounded-3 d-flex align-items-center justify-content-center gap-2 py-2 fw-semibold" id="sidebarAddHabitBtn">
+          <i class="bi bi-plus-lg"></i>
+          <span>Add New Habit</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+          <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-3">
+            <i class="bi bi-check2-circle fs-5 text-white"></i>
+          </span>
+          <div>
+            <span class="fs-5 fw-bold d-block lh-1">HabitFlow</span>
+            <small class="text-body-secondary">Personal Habit Tracker</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <ul class="nav nav-pills flex-column gap-1 mb-auto sidebar-nav">
+          <li class="nav-item">
+            <a href="#dashboard" class="nav-link active d-flex align-items-center gap-3" data-view="dashboard" data-bs-dismiss="offcanvas">
+              <i class="bi bi-grid-1x2-fill"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#habits" class="nav-link d-flex align-items-center gap-3" data-view="habits" data-bs-dismiss="offcanvas">
+              <i class="bi bi-list-check"></i>
+              <span>My Habits</span>
+              <span class="badge rounded-pill ms-auto nav-habit-count" id="mobileHabitCount">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#analytics" class="nav-link d-flex align-items-center gap-3" data-view="analytics" data-bs-dismiss="offcanvas">
+              <i class="bi bi-bar-chart-line-fill"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#streaks" class="nav-link d-flex align-items-center gap-3" data-view="streaks" data-bs-dismiss="offcanvas">
+              <i class="bi bi-fire"></i>
+              <span>Streaks &amp; Badges</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#calendar" class="nav-link d-flex align-items-center gap-3" data-view="calendar" data-bs-dismiss="offcanvas">
+              <i class="bi bi-calendar3"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="mt-3 pt-3 border-top d-grid gap-2">
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-toggle="modal" data-bs-target="#weeklyGoalModal" data-bs-dismiss="offcanvas">
+            <i class="bi bi-sliders me-2"></i>Weekly Goal &amp; Data
+          </button>
+          <button type="button" class="btn btn-primary rounded-3" id="mobileAddHabitBtn" data-bs-dismiss="offcanvas">
+            <i class="bi bi-plus-lg me-2"></i>Add New Habit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper flex-grow-1 d-flex flex-column min-w-0">
+      <!-- Top Navbar -->
+      <header class="navbar sticky-top border-bottom top-navbar px-3 px-lg-4 py-2">
+        <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 gap-md-3">
+            <button class="btn btn-outline-secondary btn-sm d-lg-none rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Open menu">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <div>
+              <h1 class="h5 mb-0 fw-bold" id="currentViewTitle">Dashboard</h1>
+              <div class="d-flex align-items-center gap-2 text-body-secondary small">
+                <i class="bi bi-calendar-event"></i>
+                <span id="currentDateDisplay">Loading date...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <!-- Streak Pill in Navbar -->
+            <button type="button" class="btn btn-sm streak-pill-btn rounded-pill px-3 d-none d-sm-inline-flex align-items-center gap-1" id="navbarStreakBtn" title="View Streaks &amp; Badges">
+              <i class="bi bi-fire text-warning"></i>
+              <span class="fw-semibold" id="navbarStreakValue">0</span>
+              <span class="d-none d-md-inline">day streak</span>
+            </button>
+
+            <!-- Weekly Goal / Data Settings -->
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" data-bs-toggle="modal" data-bs-target="#weeklyGoalModal" title="Weekly Goal &amp; Data Settings" aria-label="Weekly Goal &amp; Data Settings">
+              <i class="bi bi-gear"></i>
+            </button>
+
+            <!-- Dark / Light Theme Toggle -->
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 d-inline-flex align-items-center gap-1" id="themeToggleBtn" title="Toggle Dark / Light Mode" aria-label="Toggle color theme">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+              <span class="d-none d-md-inline small fw-medium" id="themeLabel">Dark</span>
+            </button>
+
+            <!-- Quick Add Habit CTA -->
+            <button type="button" class="btn btn-primary btn-sm rounded-3 d-inline-flex align-items-center gap-1 px-3 fw-semibold" id="navbarAddHabitBtn">
+              <i class="bi bi-plus-lg"></i>
+              <span class="d-none d-sm-inline">New Habit</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-grow-1 p-3 p-lg-4">
+        <div class="container-fluid px-0 max-w-shell">
+
+          <!-- ================= DASHBOARD VIEW ================= -->
+          <section id="view-dashboard" class="app-view">
+            <!-- Motivational Banner -->
+            <div class="card border-0 motivational-card rounded-4 mb-4 overflow-hidden">
+              <div class="card-body p-3 p-md-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div class="d-flex align-items-start align-items-md-center gap-3">
+                  <div class="motivation-icon-wrap rounded-4 d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-stars fs-3 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                      <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-2 py-1" id="greetingBadge">Good Evening</span>
+                      <span class="small text-white-50" id="motivationProgressText">Keep your momentum going</span>
+                    </div>
+                    <h2 class="h5 text-white fw-bold mb-1" id="motivationalHeading">Small daily steps create big transformations.</h2>
+                    <p class="mb-0 text-white text-opacity-75 small" id="motivationalSubtext">Complete your habits today to strengthen your streak.</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                  <button type="button" class="btn btn-light btn-sm rounded-3 fw-semibold px-3" id="refreshQuoteBtn" title="Show another motivational message">
+                    <i class="bi bi-arrow-repeat me-1"></i>Inspire Me
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI Cards Row -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-xl-3">
+                <div class="card kpi-card h-100 rounded-4 border">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="text-body-secondary small fw-semibold">Total Habits</span>
+                      <span class="kpi-icon bg-primary-subtle text-primary rounded-3">
+                        <i class="bi bi-collection-fill"></i>
+                      </span>
+                    </div>
+                    <div class="display-6 fw-bold mb-1" id="kpiTotalHabits">0</div>
+                    <div class="small text-body-secondary">Active daily routines</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6 col-xl-3">
+                <div class="card kpi-card h-100 rounded-4 border">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="text-body-secondary small fw-semibold">Completed Today</span>
+                      <span class="kpi-icon bg-success-subtle text-success rounded-3">
+                        <i class="bi bi-check-circle-fill"></i>
+                      </span>
+                    </div>
+                    <div class="display-6 fw-bold text-success mb-1" id="kpiCompletedToday">0</div>
+                    <div class="small text-body-secondary">Checked off today</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6 col-xl-3">
+                <div class="card kpi-card h-100 rounded-4 border">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="text-body-secondary small fw-semibold">Pending Habits</span>
+                      <span class="kpi-icon bg-warning-subtle text-warning rounded-3">
+                        <i class="bi bi-hourglass-split"></i>
+                      </span>
+                    </div>
+                    <div class="display-6 fw-bold text-warning mb-1" id="kpiPendingToday">0</div>
+                    <div class="small text-body-secondary">Remaining for today</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6 col-xl-3">
+                <div class="card kpi-card h-100 rounded-4 border">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="text-body-secondary small fw-semibold">Daily Progress</span>
+                      <span class="kpi-icon bg-info-subtle text-info rounded-3">
+                        <i class="bi bi-pie-chart-fill"></i>
+                      </span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-2 mb-2">
+                      <span class="display-6 fw-bold" id="kpiDailyPercent">0%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                      <div class="progress-bar bg-primary rounded-pill" id="kpiDailyProgressBar" role="progressbar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Overview + Weekly Goal & Streak Summary -->
+            <div class="row g-3 mb-4">
+              <div class="col-lg-8">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4 pb-0 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                      <h3 class="h6 fw-bold mb-0">Weekly Progress Overview</h3>
+                      <small class="text-body-secondary">Completion rate across the last 7 days</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2" id="dashboardWeeklyAvgBadge">0% weekly avg</span>
+                      <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" data-nav-target="analytics">
+                        Full Analytics <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body p-3 p-md-4">
+                    <div class="chart-container" style="height: 240px;">
+                      <canvas id="dashboardWeeklyChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 d-flex flex-column gap-3">
+                <!-- Weekly Goal Card -->
+                <div class="card rounded-4 border flex-grow-1">
+                  <div class="card-body p-3 p-md-4 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h3 class="h6 fw-bold mb-0"><i class="bi bi-bullseye text-primary me-2"></i>Weekly Goal</h3>
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-3 py-0 px-2" data-bs-toggle="modal" data-bs-target="#weeklyGoalModal">
+                          Adjust
+                        </button>
+                      </div>
+                      <p class="text-body-secondary small mb-3" id="weeklyGoalDesc">Complete your target habit check-ins this week (Mon–Sun).</p>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between align-items-baseline mb-1">
+                        <span class="fs-4 fw-bold" id="weeklyGoalCountText">0 / 25</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success" id="weeklyGoalStatusBadge">In Progress</span>
+                      </div>
+                      <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success rounded-pill" id="weeklyGoalProgressBar" role="progressbar" style="width: 0%;"></div>
+                      </div>
+                      <small class="text-body-secondary" id="weeklyGoalRemainingText">0 check-ins remaining this week</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Streak Quick Summary Card -->
+                <div class="card rounded-4 border">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <h3 class="h6 fw-bold mb-0"><i class="bi bi-fire text-warning me-2"></i>Streak Highlights</h3>
+                      <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-nav-target="streaks">View Badges</button>
+                    </div>
+                    <div class="row g-2 text-center">
+                      <div class="col-6">
+                        <div class="p-2 rounded-3 bg-body-tertiary">
+                          <div class="fs-4 fw-bold text-warning" id="dashCurrentStreak">0</div>
+                          <small class="text-body-secondary">Current Streak</small>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="p-2 rounded-3 bg-body-tertiary">
+                          <div class="fs-4 fw-bold text-primary" id="dashLongestStreak">0</div>
+                          <small class="text-body-secondary">Longest Streak</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today's Habits Section on Dashboard -->
+            <div class="card rounded-4 border">
+              <div class="card-header bg-transparent border-0 p-3 p-md-4 pb-2">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                  <div>
+                    <h3 class="h5 fw-bold mb-1">Today's Habits</h3>
+                    <p class="text-body-secondary small mb-0">Check off habits as you complete them today. Duplicate completions are prevented automatically.</p>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <div class="input-group input-group-sm" style="width: 200px;">
+                      <span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span>
+                      <input type="search" class="form-control habit-search-input" placeholder="Search habits..." aria-label="Search habits" />
+                    </div>
+                    <select class="form-select form-select-sm habit-category-filter" style="width: 165px;" aria-label="Filter by category">
+                      <option value="all">All Categories</option>
+                    </select>
+                    <select class="form-select form-select-sm habit-sort-select" style="width: 165px;" aria-label="Sort habits">
+                      <option value="pending-first">Pending First</option>
+                      <option value="completed-first">Completed First</option>
+                      <option value="streak-desc">Highest Streak</option>
+                      <option value="name-asc">Name (A–Z)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-3 p-md-4 pt-2">
+                <div class="row g-3" id="dashboardHabitsGrid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MY HABITS VIEW ================= -->
+          <section id="view-habits" class="app-view d-none">
+            <div class="card rounded-4 border mb-4">
+              <div class="card-body p-3 p-md-4">
+                <div class="row g-3 align-items-center">
+                  <div class="col-lg-4">
+                    <h2 class="h5 fw-bold mb-1">Manage Your Habits</h2>
+                    <p class="text-body-secondary small mb-0">Create, edit, organize by category, and track daily completion.</p>
+                  </div>
+                  <div class="col-lg-8">
+                    <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                      <div class="input-group" style="max-width: 240px;">
+                        <span class="input-group-text bg-transparent"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control habit-search-input" placeholder="Search habits..." aria-label="Search habits" />
+                      </div>
+                      <select class="form-select habit-category-filter" style="max-width: 185px;" aria-label="Filter by category">
+                        <option value="all">All Categories</option>
+                      </select>
+                      <select class="form-select habit-sort-select" style="max-width: 185px;" aria-label="Sort habits">
+                        <option value="pending-first">Pending First</option>
+                        <option value="completed-first">Completed First</option>
+                        <option value="streak-desc">Highest Streak</option>
+                        <option value="name-asc">Name (A–Z)</option>
+                      </select>
+                      <button type="button" class="btn btn-primary rounded-3 fw-semibold" id="habitsViewAddBtn">
+                        <i class="bi bi-plus-lg me-1"></i>Add Habit
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Category Pills -->
+                <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top" id="categoryFilterPills"></div>
+              </div>
+            </div>
+
+            <div class="row g-3" id="allHabitsGrid"></div>
+          </section>
+
+          <!-- ================= ANALYTICS VIEW ================= -->
+          <section id="view-analytics" class="app-view d-none">
+            <!-- Analytics Summary Metrics -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="text-body-secondary small fw-semibold mb-2">Daily Progress</div>
+                    <div class="d-flex align-items-baseline justify-content-between">
+                      <span class="display-6 fw-bold text-primary" id="analyticsDailyRate">0%</span>
+                      <span class="small text-body-secondary" id="analyticsDailyCount">0/0 today</span>
+                    </div>
+                    <div class="progress mt-2" style="height: 6px;">
+                      <div class="progress-bar bg-primary rounded-pill" id="analyticsDailyBar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="text-body-secondary small fw-semibold mb-2">Weekly Progress</div>
+                    <div class="d-flex align-items-baseline justify-content-between">
+                      <span class="display-6 fw-bold text-success" id="analyticsWeeklyRate">0%</span>
+                      <span class="small text-body-secondary" id="analyticsWeeklyCount">0 check-ins</span>
+                    </div>
+                    <div class="progress mt-2" style="height: 6px;">
+                      <div class="progress-bar bg-success rounded-pill" id="analyticsWeeklyBar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="text-body-secondary small fw-semibold mb-2">Monthly Progress</div>
+                    <div class="d-flex align-items-baseline justify-content-between">
+                      <span class="display-6 fw-bold text-info" id="analyticsMonthlyRate">0%</span>
+                      <span class="small text-body-secondary" id="analyticsMonthlyCount">0 check-ins</span>
+                    </div>
+                    <div class="progress mt-2" style="height: 6px;">
+                      <div class="progress-bar bg-info rounded-pill" id="analyticsMonthlyBar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4">
+                    <div class="text-body-secondary small fw-semibold mb-2">Overall Completion</div>
+                    <div class="d-flex align-items-baseline justify-content-between">
+                      <span class="display-6 fw-bold text-warning" id="analyticsOverallRate">0%</span>
+                      <span class="small text-body-secondary" id="analyticsTotalAllTime">0 total</span>
+                    </div>
+                    <div class="progress mt-2" style="height: 6px;">
+                      <div class="progress-bar bg-warning rounded-pill" id="analyticsOverallBar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="row g-3 mb-4">
+              <div class="col-lg-6">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4">
+                    <h3 class="h6 fw-bold mb-0">Weekly Habit Completions</h3>
+                    <small class="text-body-secondary">Daily completion percentage &amp; count (Last 7 days)</small>
+                  </div>
+                  <div class="card-body p-3 p-md-4">
+                    <div class="chart-container" style="height: 270px;">
+                      <canvas id="analyticsWeeklyChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4">
+                    <h3 class="h6 fw-bold mb-0">30-Day Progress Trend</h3>
+                    <small class="text-body-secondary">Daily completion consistency over the past 30 days</small>
+                  </div>
+                  <div class="card-body p-3 p-md-4">
+                    <div class="chart-container" style="height: 270px;">
+                      <canvas id="analyticsMonthlyChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Row 2 + Best Performing Habits -->
+            <div class="row g-3">
+              <div class="col-lg-5">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4">
+                    <h3 class="h6 fw-bold mb-0">Completions by Category</h3>
+                    <small class="text-body-secondary">Distribution of completed habits across categories</small>
+                  </div>
+                  <div class="card-body p-3 p-md-4 d-flex align-items-center justify-content-center">
+                    <div class="chart-container w-100" style="height: 260px;">
+                      <canvas id="analyticsCategoryChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4 d-flex align-items-center justify-content-between">
+                    <div>
+                      <h3 class="h6 fw-bold mb-0">Best Performing Habits</h3>
+                      <small class="text-body-secondary">Ranked by 30-day completion percentage and consistency</small>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill">Top Performers</span>
+                  </div>
+                  <div class="card-body p-3 p-md-4">
+                    <div id="bestPerformingHabitsList" class="d-flex flex-column gap-3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= STREAKS & BADGES VIEW ================= -->
+          <section id="view-streaks" class="app-view d-none">
+            <!-- Streak Stats Banner -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-lg-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4 text-center">
+                    <div class="kpi-icon bg-warning-subtle text-warning rounded-4 mx-auto mb-2" style="width:48px;height:48px;">
+                      <i class="bi bi-fire fs-4"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-warning" id="streakPageCurrent">0</div>
+                    <div class="small fw-semibold">Current Streak (Days)</div>
+                    <small class="text-body-secondary">Consecutive active days</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4 text-center">
+                    <div class="kpi-icon bg-primary-subtle text-primary rounded-4 mx-auto mb-2" style="width:48px;height:48px;">
+                      <i class="bi bi-award-fill fs-4"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-primary" id="streakPageLongest">0</div>
+                    <div class="small fw-semibold">Longest Streak (Days)</div>
+                    <small class="text-body-secondary">Personal best record</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4 text-center">
+                    <div class="kpi-icon bg-success-subtle text-success rounded-4 mx-auto mb-2" style="width:48px;height:48px;">
+                      <i class="bi bi-check-all fs-4"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-success" id="streakPageTotalCheckins">0</div>
+                    <div class="small fw-semibold">Total Check-ins</div>
+                    <small class="text-body-secondary">All-time completions</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-body p-3 p-md-4 text-center">
+                    <div class="kpi-icon bg-info-subtle text-info rounded-4 mx-auto mb-2" style="width:48px;height:48px;">
+                      <i class="bi bi-stars fs-4"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-info" id="streakPagePerfectDays">0</div>
+                    <div class="small fw-semibold">Perfect Days</div>
+                    <small class="text-body-secondary">100% habits completed</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div class="card rounded-4 border mb-4">
+              <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4 d-flex align-items-center justify-content-between">
+                <div>
+                  <h2 class="h5 fw-bold mb-0">Achievement Badges</h2>
+                  <small class="text-body-secondary">Unlock milestone badges by building consistent streaks and completing habits</small>
+                </div>
+                <span class="badge bg-warning-subtle text-warning rounded-pill px-3 py-2" id="badgesUnlockedCount">0 / 8 Unlocked</span>
+              </div>
+              <div class="card-body p-3 p-md-4">
+                <div class="row g-3" id="achievementBadgesGrid"></div>
+              </div>
+            </div>
+
+            <!-- Per-Habit Streaks -->
+            <div class="card rounded-4 border">
+              <div class="card-header bg-transparent border-0 pt-3 px-3 px-md-4">
+                <h3 class="h5 fw-bold mb-0">Streak Breakdown by Habit</h3>
+                <small class="text-body-secondary">Individual current and longest consecutive-day streaks</small>
+              </div>
+              <div class="card-body p-3 p-md-4">
+                <div class="row g-3" id="perHabitStreaksGrid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= CALENDAR VIEW ================= -->
+          <section id="view-calendar" class="app-view d-none">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 p-3 p-md-4 pb-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                      <h2 class="h5 fw-bold mb-0" id="calendarMonthTitle">December 2026</h2>
+                      <small class="text-body-secondary">Click any date up to today to view or update habit records</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" id="calPrevMonthBtn" aria-label="Previous month">
+                        <i class="bi bi-chevron-left"></i>
+                      </button>
+                      <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3" id="calTodayBtn">Today</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" id="calNextMonthBtn" aria-label="Next month">
+                        <i class="bi bi-chevron-right"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body p-3 p-md-4">
+                    <!-- Legend -->
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-3 small text-body-secondary">
+                      <span class="d-inline-flex align-items-center gap-1"><span class="legend-dot bg-success"></span>All Completed</span>
+                      <span class="d-inline-flex align-items-center gap-1"><span class="legend-dot bg-warning"></span>Partial</span>
+                      <span class="d-inline-flex align-items-center gap-1"><span class="legend-dot bg-secondary"></span>Pending / None</span>
+                      <span class="d-inline-flex align-items-center gap-1"><span class="legend-dot border border-primary"></span>Today</span>
+                    </div>
+
+                    <!-- Weekday Headers -->
+                    <div class="calendar-grid calendar-weekdays mb-2 text-center small fw-semibold text-body-secondary">
+                      <div>Sun</div>
+                      <div>Mon</div>
+                      <div>Tue</div>
+                      <div>Wed</div>
+                      <div>Thu</div>
+                      <div>Fri</div>
+                      <div>Sat</div>
+                    </div>
+
+                    <!-- Days Grid -->
+                    <div class="calendar-grid calendar-days" id="calendarDaysGrid"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selected Day Records Inspector -->
+              <div class="col-lg-4">
+                <div class="card rounded-4 border h-100">
+                  <div class="card-header bg-transparent border-0 p-3 p-md-4 pb-2">
+                    <div class="d-flex align-items-center justify-content-between">
+                      <h3 class="h6 fw-bold mb-0">Day Record</h3>
+                      <span class="badge rounded-pill bg-primary-subtle text-primary" id="selectedDayBadge">Today</span>
+                    </div>
+                    <div class="fw-semibold mt-1" id="selectedDayFullDate">Select a date</div>
+                    <small class="text-body-secondary" id="selectedDaySummary">0 of 0 habits completed</small>
+                  </div>
+                  <div class="card-body p-3 p-md-4 pt-2">
+                    <div class="progress mb-3" style="height: 8px;">
+                      <div class="progress-bar bg-success rounded-pill" id="selectedDayProgressBar" style="width: 0%;"></div>
+                    </div>
+                    <div id="selectedDayHabitsList" class="d-flex flex-column gap-2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT HABIT MODAL ================= -->
+  <div class="modal fade" id="habitModal" tabindex="-1" aria-labelledby="habitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <form id="habitForm" novalidate>
+          <div class="modal-header border-bottom-0 pb-0">
+            <h5 class="modal-title fw-bold" id="habitModalLabel">Add New Habit</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="habitIdInput" />
+
+            <div class="mb-3">
+              <label for="habitNameInput" class="form-label fw-semibold">Habit Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control rounded-3" id="habitNameInput" placeholder="e.g., Reading Books" maxlength="60" required />
+              <div class="invalid-feedback">Please enter a habit name (at least 2 characters).</div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-7">
+                <label for="habitCategoryInput" class="form-label fw-semibold">Category</label>
+                <select class="form-select rounded-3" id="habitCategoryInput" required>
+                  <option value="Health & Fitness">Health &amp; Fitness</option>
+                  <option value="Mindfulness">Mindfulness</option>
+                  <option value="Learning & Growth">Learning &amp; Growth</option>
+                  <option value="Productivity">Productivity</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+              </div>
+              <div class="col-sm-5">
+                <label for="habitTargetInput" class="form-label fw-semibold">Weekly Target</label>
+                <select class="form-select rounded-3" id="habitTargetInput">
+                  <option value="7">7 days / week</option>
+                  <option value="6">6 days / week</option>
+                  <option value="5" selected>5 days / week</option>
+                  <option value="4">4 days / week</option>
+                  <option value="3">3 days / week</option>
+                  <option value="2">2 days / week</option>
+                  <option value="1">1 day / week</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Choose Icon</label>
+              <div class="d-flex flex-wrap gap-2" id="habitIconPicker">
+                <!-- Populated dynamically by app.js -->
+              </div>
+              <input type="hidden" id="habitIconInput" value="bi-check2-circle" />
+            </div>
+
+            <div class="mb-2">
+              <label for="habitNotesInput" class="form-label fw-semibold">Goal / Note <span class="text-body-secondary fw-normal">(optional)</span></label>
+              <textarea class="form-control rounded-3" id="habitNotesInput" rows="2" maxlength="120" placeholder="e.g., Read 20 pages before bed"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold" id="saveHabitBtn">Save Habit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DELETE CONFIRMATION MODAL ================= -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-body p-4 text-center">
+          <div class="kpi-icon bg-danger-subtle text-danger rounded-circle mx-auto mb-3" style="width:56px;height:56px;">
+            <i class="bi bi-trash3-fill fs-4"></i>
+          </div>
+          <h5 class="fw-bold mb-2" id="deleteModalLabel">Delete Habit?</h5>
+          <p class="text-body-secondary small mb-4">
+            Are you sure you want to delete <strong id="deleteHabitName">this habit</strong>? All of its completion records and streak history will be permanently removed.
+          </p>
+          <div class="d-flex gap-2 justify-content-center">
+            <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger rounded-3 px-3 fw-semibold" id="confirmDeleteBtn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WEEKLY GOAL & DATA SETTINGS MODAL ================= -->
+  <div class="modal fade" id="weeklyGoalModal" tabindex="-1" aria-labelledby="weeklyGoalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="weeklyGoalModalLabel">Weekly Goal &amp; Data Settings</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="weeklyGoalForm">
+            <label for="weeklyGoalInput" class="form-label fw-semibold">Weekly Habit Check-in Goal</label>
+            <p class="text-body-secondary small mb-2">Set how many total habit completions you aim to achieve each week (Monday–Sunday).</p>
+            <div class="input-group mb-3">
+              <button class="btn btn-outline-secondary" type="button" id="goalDecrementBtn"><i class="bi bi-dash-lg"></i></button>
+              <input type="number" class="form-control text-center fw-bold" id="weeklyGoalInput" min="1" max="200" required />
+              <button class="btn btn-outline-secondary" type="button" id="goalIncrementBtn"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <div class="d-grid mb-4">
+              <button type="submit" class="btn btn-primary rounded-3 fw-semibold">Save Weekly Goal</button>
+            </div>
+          </form>
+
+          <hr />
+          <div class="d-flex flex-column gap-2">
+            <div class="fw-semibold small text-body-secondary text-uppercase">Data Management</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-3 flex-grow-1" id="restoreSampleDataBtn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Restore Sample Habits
+              </button>
+              <button type="button" class="btn btn-outline-danger btn-sm rounded-3 flex-grow-1" id="clearAllDataBtn">
+                <i class="bi bi-exclamation-triangle me-1"></i>Clear All Data
+              </button>
+            </div>
+            <small class="text-body-secondary">All data is stored locally in your browser via LocalStorage.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <!-- Scripts (classic defer so index.html works seamlessly over file:// or http://) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

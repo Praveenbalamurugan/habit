@@ -1,0 +1,359 @@
+:root {
+  --hf-primary: #4f46e5;
+  --hf-primary-hover: #4338ca;
+  --hf-accent: #0ea5e9;
+  --hf-success: #10b981;
+  --hf-warning: #f59e0b;
+  --hf-bg: #f4f6fb;
+  --hf-surface: #ffffff;
+  --hf-sidebar-bg: #ffffff;
+  --hf-border: rgba(15, 23, 42, 0.08);
+  --hf-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --hf-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+[data-bs-theme="dark"] {
+  --hf-bg: #0b1120;
+  --hf-surface: #111827;
+  --hf-sidebar-bg: #0f172a;
+  --hf-border: rgba(255, 255, 255, 0.08);
+  --hf-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --hf-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--hf-bg);
+  color: var(--bs-body-color);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.max-w-shell {
+  max-width: 1380px;
+}
+
+.ls-wide {
+  letter-spacing: 0.08em;
+}
+
+/* Override Bootstrap primary slightly for richer modern Indigo */
+.btn-primary {
+  --bs-btn-bg: var(--hf-primary);
+  --bs-btn-border-color: var(--hf-primary);
+  --bs-btn-hover-bg: var(--hf-primary-hover);
+  --bs-btn-hover-border-color: var(--hf-primary-hover);
+  --bs-btn-active-bg: var(--hf-primary-hover);
+  --bs-btn-active-border-color: var(--hf-primary-hover);
+}
+
+.text-primary {
+  color: var(--hf-primary) !important;
+}
+
+[data-bs-theme="dark"] .text-primary {
+  color: #818cf8 !important;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 265px;
+  background-color: var(--hf-sidebar-bg);
+  border-color: var(--hf-border) !important;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1020;
+  transition: background-color 0.25s ease;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+.brand-title {
+  color: var(--bs-emphasis-color);
+}
+
+.sidebar-nav .nav-link {
+  color: var(--bs-secondary-color);
+  font-weight: 500;
+  padding: 0.68rem 0.9rem;
+  border-radius: 0.75rem;
+  transition: all 0.18s ease;
+}
+
+.sidebar-nav .nav-link:hover {
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--bs-emphasis-color);
+  transform: translateX(2px);
+}
+
+.sidebar-nav .nav-link.active {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+}
+
+.sidebar-nav .nav-link.active .nav-habit-count {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.nav-habit-count {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+}
+
+.sidebar-goal-card {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--hf-border) !important;
+}
+
+/* Top Navbar */
+.top-navbar {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--hf-border) !important;
+}
+
+[data-bs-theme="dark"] .top-navbar {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+.streak-pill-btn {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: var(--bs-emphasis-color);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.streak-pill-btn:hover {
+  background-color: rgba(245, 158, 11, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Cards */
+.card {
+  background-color: var(--hf-surface);
+  border-color: var(--hf-border) !important;
+  box-shadow: var(--hf-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card:hover,
+.habit-card:hover,
+.badge-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--hf-shadow-md);
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Motivational Banner */
+.motivational-card {
+  background: linear-gradient(120deg, #4338ca 0%, #4f46e5 45%, #0284c7 100%);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.24);
+}
+
+.motivation-icon-wrap {
+  width: 54px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+/* Habit Cards */
+.habit-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.habit-card.is-completed {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--hf-surface) 100%);
+}
+
+[data-bs-theme="dark"] .habit-card.is-completed {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.11) 0%, var(--hf-surface) 100%);
+}
+
+.habit-icon-box {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.habit-complete-btn {
+  transition: all 0.2s ease;
+}
+
+.habit-complete-btn:active {
+  transform: scale(0.97);
+}
+
+.habit-title-completed {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+/* Category Pills */
+.category-pill-btn {
+  border: 1px solid var(--hf-border);
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.category-pill-btn:hover {
+  border-color: var(--hf-primary);
+  color: var(--bs-emphasis-color);
+}
+
+.category-pill-btn.active {
+  background-color: var(--hf-primary);
+  border-color: var(--hf-primary);
+  color: #ffffff;
+}
+
+/* Icon Picker in Modal */
+.icon-pick-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hf-border);
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-pick-btn:hover {
+  border-color: var(--hf-primary);
+  transform: translateY(-1px);
+}
+
+.icon-pick-btn.active {
+  background-color: var(--hf-primary);
+  border-color: var(--hf-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.calendar-day-cell {
+  min-height: 74px;
+  padding: 0.45rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--hf-border);
+  background-color: var(--bs-tertiary-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  position: relative;
+}
+
+.calendar-day-cell:hover:not(.is-empty):not(.is-future) {
+  border-color: var(--hf-primary);
+  transform: translateY(-2px);
+}
+
+.calendar-day-cell.is-empty {
+  background-color: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.calendar-day-cell.is-future {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.calendar-day-cell.is-today {
+  border: 2px solid var(--hf-primary);
+}
+
+.calendar-day-cell.is-selected {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+  border-color: var(--hf-primary);
+}
+
+.calendar-day-cell.status-all {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.calendar-day-cell.status-partial {
+  background-color: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Achievement Badges */
+.badge-card.is-locked {
+  opacity: 0.65;
+  filter: grayscale(0.65);
+}
+
+.badge-card.is-unlocked {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--hf-surface) 100%);
+}
+
+.badge-emblem {
+  width: 54px;
+  height: 54px;
+  border-radius: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+  .calendar-day-cell {
+    min-height: 56px;
+    padding: 0.3rem;
+  }
+}
